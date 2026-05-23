@@ -1,0 +1,45 @@
+<svg width="1280" height="360" viewBox="0 0 1280 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#05070D"/>
+      <stop offset="0.45" stop-color="#071A2D"/>
+      <stop offset="1" stop-color="#17100C"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="174" y1="36" x2="1102" y2="322" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#39DFF7"/>
+      <stop offset="0.52" stop-color="#54F0A3"/>
+      <stop offset="1" stop-color="#FF5CA8"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="16" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.223529 0 0 0 0 0.87451 0 0 0 0 0.968627 0 0 0 0.55 0"/>
+      <feBlend in="SourceGraphic"/>
+    </filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#39DFF7" stroke-opacity="0.12" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="360" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="360" rx="24" fill="url(#grid)"/>
+  <path d="M60 294 C219 176 277 340 434 205 C557 99 626 153 735 80 C893 -26 1010 63 1220 28" stroke="url(#neon)" stroke-width="2" stroke-opacity="0.55" filter="url(#glow)"/>
+  <path d="M58 68 H1222" stroke="#39DFF7" stroke-opacity="0.22"/>
+  <path d="M58 292 H1222" stroke="#39DFF7" stroke-opacity="0.22"/>
+  <rect x="62" y="86" width="202" height="48" rx="24" fill="#39DFF7" fill-opacity="0.08" stroke="#39DFF7" stroke-opacity="0.45"/>
+  <text x="84" y="117" fill="#39DFF7" font-family="Consolas, ui-monospace, monospace" font-size="18" font-weight="700" letter-spacing="3">SHCT · NSU</text>
+  <text x="62" y="191" fill="#F4FBFF" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="900">SHCT Command Center</text>
+  <text x="66" y="235" fill="#A9BECC" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600">Campus AI Operations · Streamlit Mission Control · 9 Modules Online</text>
+  <g transform="translate(836 96)">
+    <rect width="352" height="162" rx="16" fill="#07111F" fill-opacity="0.82" stroke="#39DFF7" stroke-opacity="0.42"/>
+    <text x="24" y="44" fill="#54F0A3" font-family="Consolas, ui-monospace, monospace" font-size="18" font-weight="700">SYSTEM STATUS</text>
+    <text x="24" y="84" fill="#F4FBFF" font-family="Consolas, ui-monospace, monospace" font-size="34" font-weight="800">9 / 9 ONLINE</text>
+    <rect x="24" y="112" width="90" height="24" rx="12" fill="#54F0A3" fill-opacity="0.12" stroke="#54F0A3" stroke-opacity="0.5"/>
+    <text x="42" y="129" fill="#54F0A3" font-family="Consolas, ui-monospace, monospace" font-size="12" font-weight="700">READY</text>
+    <rect x="130" y="112" width="94" height="24" rx="12" fill="#F5B84B" fill-opacity="0.12" stroke="#F5B84B" stroke-opacity="0.5"/>
+    <text x="148" y="129" fill="#F5B84B" font-family="Consolas, ui-monospace, monospace" font-size="12" font-weight="700">LOCAL</text>
+    <rect x="240" y="112" width="88" height="24" rx="12" fill="#FF5CA8" fill-opacity="0.12" stroke="#FF5CA8" stroke-opacity="0.5"/>
+    <text x="259" y="129" fill="#FF5CA8" font-family="Consolas, ui-monospace, monospace" font-size="12" font-weight="700">CLOUD</text>
+  </g>
+  <circle cx="1134" cy="54" r="6" fill="#FF6B6B"/>
+  <circle cx="1156" cy="54" r="6" fill="#F5B84B"/>
+  <circle cx="1178" cy="54" r="6" fill="#54F0A3"/>
+</svg>

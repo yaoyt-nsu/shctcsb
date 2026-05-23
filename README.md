@@ -1,106 +1,125 @@
-# thebeginning 🎓 | 学院行政与教学科研效率工具箱
+<p align="center">
+  <img src="exports/readme_banner.svg" alt="SHCT Command Center Banner" width="100%" />
+</p>
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_svg.svg)](https://whatsuppp.streamlit.app/)
-> **“把繁琐交给代码，把时间还给教育。”**
+<h1 align="center">SHCT Command Center</h1>
 
-这是一个专为**高校教师、辅导员及行政人员**打造的综合性效率工具箱。它针对高校工作中常见的材料审核、成绩汇总、文档合并、课表查询等痛点，提供了一套基于 Python 和 Streamlit 的自动化解决方案。
+<p align="center">
+  <strong>学院行政、教学协同、材料处理与知识归档的 AI 工具中枢</strong><br/>
+  把重复劳动压缩成一次点击，把复杂流程沉淀为稳定入口。
+</p>
 
----
-
-## 🛠️ 九大核心模块
-
-### 1. 📝 报告评分系统 (Grading System)
-- **场景**：期末大作业、实验报告批量打分。
-- **功能**：自动提取 Word/PDF 文字及图片数量，配合 AI (DeepSeek/GPT) 实现”人机协同”批量评分与成绩合成。
-
-### 2. 🔍 文件比对神器 (File Comparator)
-- **场景**：核对学生提交的文件名是否符合规范，查找谁没交作业。
-- **功能**：通过花名册与文件夹实时比对，一键揪出”漏交者”，支持动态表头识别。
-
-### 3. ✅ 名单核对小工具 (Roster Checker)
-- **场景**：行政汇总表与标准花名册的精准对齐。
-- **功能**：支持自定义 Excel 数据范围（如 C2:C52），快速找出两份名单中的重合与差异项。
-
-### 4. 🌾 Word 收割机 (Word Reaper)
-- **场景**：毕业生登记表、政审表等复杂表格数据提取。
-- **功能**：工业级批量处理，自动拆分本科/硕博数据，智能识别合并单元格，一键转为 Excel 汇总表。
-
-### 5. 🧰 万能合并机 (Universal Merger)
-- **场景**：多文档文字汇总或多表格归档。
-- **功能**：
-    - **文档类**：将几十个 Word/PDF 文字合并为 1 个 Word（含”破甲”逻辑，解除 PDF 复制限制）。
-    - **表格类**：将多个 Excel 文件合并为 1 个文件中的多个 Sheet。
-
-### 6. 📚 课表查询系统 (Schedule Browser)
-- **场景**：学院内部课表快速检索。
-- **功能**：基于 JSON 缓存的课表数据，支持按教师姓名、系部、星期等多维度查询，自动解析复杂的周次与节次信息。
-- **数据更新**：将新 Excel 放入 `data/` 目录后刷新页面，自动重新解析并更新缓存。
-
-### 7. 📥 微信归档工具 (WeChat Archiver)
-- **场景**：优质公众号教学案例、竞赛信息本地永久保存。
-- **功能**：
-    - **四路线归档**：支持 `归档raw`、`归档学院`、`归档课题`、`归档竞赛` 四类入口。
-    - **Playwright 驱动**：模拟真实浏览器，抓取动态渲染的微信公众号正文。
-    - **图片本地化**：绕过防盗链，图片自动下载至本地 `assets` 目录。
-    - **本地文件归档**：课题/竞赛文件可复制到对应 GoogleDrive 目录，IMA 上传部分交给 WorkBuddy 执行。
-    - **固定端口**：本地归档窗口固定使用 `http://localhost:8502`，避免和主工具箱 `8501` 混用。
-    - *注：该模块为本地脚本，线上版仅作功能展示。*
-
-### 8. 💰 预算速记台账 (Budget Tracker)
-- **场景**：学院年度预算支出的快速记录与动态监控。
-- **功能**：
-    - **快速录入**：选类别、选单位、写一句话、填金额，一键保存。
-    - **动态看板**：实时展示年度预算总览、分类预算余额、分类别单位支出统计。
-    - **表格编辑**：流水明细以可编辑表格呈现，可直接修改日期、类别、单位、金额、明细和报销状态。
-    - **状态管理**：每笔费用支持”未报销/已报销/作废”状态切换，看板自动更新。
-    - **交叉分析**：类别 × 单位交叉透视表，一目了然各部门在各类预算下的支出分布。
-    - **数据备份**：支持导出全部流水或筛选结果为 Excel，并可用导出的 Excel 覆盖恢复台账。
-
-### 9. 🎨 配色方案预览 (Color Palette Preview)
-- **场景**：PPT、海报、品牌视觉的配色参考。
-- **功能**：从本地 Markdown 数据文件读取配色方案，以“氛围展示 + 色彩角色 + PPT 应用预览”的方式呈现，直观展示主色、辅助色、背景色、色号、颜色名和推荐用途。支持多方案切换浏览。
-- **数据**：内置多组商务风配色方案，可通过编辑 `data/color_palettes.md` 自由扩展。
+<p align="center">
+  <a href="https://shct-nsu.streamlit.app/">
+    <img src="https://static.streamlit.io/badges/streamlit_badge_svg.svg" alt="Streamlit App" />
+  </a>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-39DFF7?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Streamlit-Command%20Center-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit" />
+  <img src="https://img.shields.io/badge/Mission-9%20Modules%20Online-54F0A3?style=for-the-badge" alt="Mission" />
+</p>
 
 ---
 
-## 🚀 快速开始
+## 🚀 Command Deck
 
-### 线上体验
-直接访问 [Streamlit Cloud 演示地址](https://whatsuppp.streamlit.app/) 即可使用大部分工具（无需安装）。
+| System | Status | Mission |
+|---|---:|---|
+| **Cloud Console** | `ONLINE` | <https://shct-nsu.streamlit.app/> |
+| **Main Local Port** | `8501` | 主工具箱：材料、名单、课表、预算、配色 |
+| **Archive Node** | `8502` | 微信文章与资料归档，本地优先运行 |
+| **Mission Modules** | `9 / 9` | 九个学院工作流模块集中调度 |
+| **Core Stack** | `Python + Streamlit` | 轻量、直观、可持续扩展 |
+| **Design Style** | `Cyber Ops` | 深色控制台、霓虹信号、任务矩阵 |
 
-### 本地部署 (推荐)
-如需使用 **微信归档** 或处理**大批量私密数据**，建议本地运行：
+<p align="center">
+  <a href="https://shct-nsu.streamlit.app/">
+    <img src="exports/home_preview.png" alt="SHCT Command Center Preview" width="92%" />
+  </a>
+</p>
 
-1. **克隆仓库**
-   ```bash
-   git clone https://github.com/yaoy2/thebeginning.git
-   cd thebeginning
-   ```
+## ✦ 为什么它不是普通工具箱
 
-2. **创建虚拟环境**
-   ```bash
-   python -m venv .venv
-   .venv\Scripts\activate
-   pip install -r requirements.txt
-   ```
+| 能力层 | 它解决什么 | 最终效果 |
+|---|---|---|
+| **材料处理层** | 报告、Word、PDF、汇总材料反复拆、看、合 | 把人工预处理变成可复用按钮 |
+| **数据核验层** | 名单、文件、提交记录、预算流水来回对 | 快速定位缺项、错项、重复项 |
+| **教学协同层** | 课表、教师、节次、系部信息反复查 | 用缓存和检索减少翻表时间 |
+| **知识归档层** | 微信文章、竞赛通知、课题资料容易散 | 沉淀为本地 Markdown 和图片资产 |
+| **视觉资产层** | PPT、通知、页面配色缺少稳定参考 | 让材料视觉从能看进化到有质感 |
 
-3. **启动工具箱**
-   ```bash
-   streamlit run hello.py
-   ```
+## 🧠 Mission Modules
 
----
+| Code | Module | 场景 | 能力标签 |
+|---:|---|---|---|
+| `M01` | **报告评分** | 课程报告、实验报告、项目材料预处理 | `材料质量` `批量评阅` |
+| `M02` | **文件比对** | 作业提交、材料收集、文件夹核验 | `缺交流水` `错名识别` |
+| `M03` | **名单核对** | 报名表、汇总表、花名册交叉校验 | `名单治理` `差异定位` |
+| `M04` | **Word 收割机** | 登记表、审批表、政审表批量提取 | `文档处理` `结构化汇总` |
+| `M05` | **万能合并机** | 多文档、多表格归并和整包交付 | `文件整理` `归档交付` |
+| `M06` | **课表查询** | 教师、系部、星期、节次快速检索 | `教学协调` `缓存检索` |
+| `M07` | **微信归档** | 公众号文章、竞赛通知、课题资料沉淀 | `知识归档` `本地资产` |
+| `M08` | **预算速记台账** | 学院年度预算记录、报销状态和导出 | `预算管理` `流水分析` |
+| `M09` | **配色方案预览** | PPT、通知、汇报材料和页面视觉参考 | `视觉资产` `配色系统` |
 
-## 🛡️ 安全与隐私
-- **隐私第一**：所有处理逻辑均在内存中完成，上传的文件不会被持久化存储。
-- **本地优先**：敏感工具（如微信归档）强制要求本地运行，确保数据不出本地网络。
+## ⚡ Tech Matrix
 
-## 📄 开源协议
-本项目采用 [MIT License](LICENSE) 开源。
+| Component | Role | Path |
+|---|---|---|
+| Streamlit Console | 主控制台入口 | `hello.py` |
+| Mission Pages | 九个任务页面 | `pages/` |
+| Theme Engine | 深色科技感视觉系统 | `utils/ui_theme.py` |
+| Config Layer | 工具配置与常量 | `config/` |
+| Local Data | 课表缓存、配色数据、业务缓存 | `data/` |
+| Export Bay | 预览图、报告、导出成果 | `exports/` |
+| Archive App | 微信归档独立本地窗口 | `wechat_app.py` |
+| Test Bay | 自动化测试 | `tests/` |
 
-## 📅 更新日志
-详情请参阅 [CHANGELOG.md](CHANGELOG.md)。
+```text
+SHCT Command Center
+├─ Cloud Console      https://shct-nsu.streamlit.app/
+├─ Local Console      http://localhost:8501
+├─ Archive Node       http://localhost:8502
+└─ Mission Modules    M01 → M09
+```
 
----
-**由 [姚遥] 倾力打造，欢迎提出宝贵意见**  
-*如果你觉得这个项目有用，欢迎点击右上角的 ⭐ Star！*
+## 🛰️ Quick Launch
+
+### Cloud
+
+```text
+https://shct-nsu.streamlit.app/
+```
+
+### Local
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run hello.py
+```
+
+### Windows 双击启动
+
+```text
+启动主工具箱.bat
+启动微信归档窗口.bat
+```
+
+## 🔐 Data Boundary
+
+| 数据类型 | 推荐运行方式 | 原因 |
+|---|---|---|
+| 公开演示、轻量页面 | Streamlit Cloud | 快速访问、无需安装 |
+| 学院内部表格、预算流水 | 本地运行 | 数据不出本机，更容易管控 |
+| 微信文章抓取、图片归档 | 本地运行 | 依赖本地浏览器和文件系统 |
+| 密钥、账号、token | 不进仓库 | 避免泄露和误提交 |
+
+## 🧭 Philosophy
+
+教育现场真正缺的不是更多表格，而是更少的重复劳动。  
+SHCT Command Center 的目标很直接：让机器接住繁琐，让人保留判断；让流程变短，让协作变稳；让每一次材料、数据和信息处理，都留下下一次复用的路径。
+
+## License
+
+MIT License
