@@ -1,4 +1,4 @@
-# thebeginning 🎓 | 学院行政与教学科研效率工具箱
+#  🎓 | 学院行政与教学科研效率工具箱
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_svg.svg)](https://whatsuppp.streamlit.app/)
 > **“把繁琐交给代码，把时间还给教育。”**
