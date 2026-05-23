@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from config.budget_config import BUDGET_YEAR, BUDGET_CATEGORIES, REIMBURSEMENT_STATUSES, UNITS
 from utils import budget_auth, budget_db
+from utils.ui_theme import apply_global_theme
 
 init_db = budget_db.init_db
 add_record = budget_db.add_record
@@ -20,6 +21,7 @@ get_category_unit_pivot = budget_db.get_category_unit_pivot
 replace_all_records = getattr(budget_db, "replace_all_records", None)
 
 st.set_page_config(page_title="预算速记台账", page_icon="💰", layout="wide")
+apply_global_theme()
 
 
 def require_budget_auth():
@@ -51,7 +53,22 @@ def require_budget_auth():
 require_budget_auth()
 init_db()
 
-st.title(f"💰 {BUDGET_YEAR}年度预算速记台账")
+st.markdown(
+    f"""
+    <section class="admin-hero">
+      <div class="hero-kicker">BUDGET LEDGER</div>
+      <div class="hero-title">预算速记台账</div>
+      <div class="hero-copy">
+        {BUDGET_YEAR} 年度学院经费支出记录入口，按类别、单位和报销状态查看预算占用，保留可导出的流水底账。
+      </div>
+      <div class="hero-side">
+        <div class="hero-side-title">管理重点</div>
+        <div class="hero-side-line">录入要快，口径要稳，导出要清楚。台账只做必要动作，避免给日常维护增加负担。</div>
+      </div>
+    </section>
+    """,
+    unsafe_allow_html=True,
+)
 
 st.markdown(
     """
@@ -90,6 +107,35 @@ st.markdown(
     }
     .budget-record-line strong {
         font-weight: 700;
+    }
+    .budget-summary {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: .85rem;
+        margin: 1rem 0 1.35rem;
+    }
+    .budget-kpi {
+        padding: .95rem 1rem;
+        border: 1px solid rgba(222, 216, 204, .92);
+        border-radius: 8px;
+        background: rgba(255, 253, 248, .82);
+        box-shadow: 0 12px 30px rgba(27, 38, 35, .07);
+    }
+    .budget-kpi-label {
+        color: #6d7771;
+        font-size: .82rem;
+        font-weight: 760;
+    }
+    .budget-kpi-value {
+        margin-top: .35rem;
+        color: #17211f;
+        font-size: 1.35rem;
+        font-weight: 860;
+    }
+    @media (max-width: 900px) {
+        .budget-summary {
+            grid-template-columns: 1fr 1fr;
+        }
     }
     </style>
     """,
@@ -147,6 +193,35 @@ for cat, budget in BUDGET_CATEGORIES.items():
         "使用率": f"{pct:.1%}",
     })
 df_cat = pd.DataFrame(cat_rows)
+
+total_budget = sum(BUDGET_CATEGORIES.values())
+total_used = sum(row["合计占用"] for row in cat_rows)
+total_remaining = total_budget - total_used
+unreimbursed_total = sum(row["未报销"] for row in cat_rows)
+overall_rate = total_used / total_budget if total_budget > 0 else 0
+st.markdown(
+    f"""
+    <div class="budget-summary">
+      <div class="budget-kpi">
+        <div class="budget-kpi-label">年度预算</div>
+        <div class="budget-kpi-value">{total_budget:,.0f}</div>
+      </div>
+      <div class="budget-kpi">
+        <div class="budget-kpi-label">合计占用</div>
+        <div class="budget-kpi-value">{total_used:,.0f}</div>
+      </div>
+      <div class="budget-kpi">
+        <div class="budget-kpi-label">剩余额度</div>
+        <div class="budget-kpi-value">{total_remaining:,.0f}</div>
+      </div>
+      <div class="budget-kpi">
+        <div class="budget-kpi-label">使用率 / 未报销</div>
+        <div class="budget-kpi-value">{overall_rate:.1%} / {unreimbursed_total:,.0f}</div>
+      </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 st.dataframe(df_cat, use_container_width=True, hide_index=True)
 
 st.divider()

@@ -1,54 +1,121 @@
 import streamlit as st
 
-# 1. 页面配置
+from utils.ui_theme import apply_global_theme
+
+
 st.set_page_config(
-    page_title="YaoYao's Space",
+    page_title="行政 AI 工作台",
     page_icon="🐾",
-    layout="wide"
+    layout="wide",
 )
 
-# ==============================================================
-# 📏 CSS 暴力修正区 (对齐左侧 hello)
-# ==============================================================
-# .block-container 是 Streamlit 的主内容容器
-# 我们把它的顶部内边距 (padding-top) 强制设为 1.5rem (默认是 6rem)
-# 这样标题就会大幅上移，跟左侧菜单对齐
-st.markdown("""
-    <style>
-        .block-container {
-            padding-top: 1.5rem !important;
-            padding-bottom: 0rem !important;
-        }
-    </style>
-""", unsafe_allow_html=True)
+apply_global_theme()
 
-# ==============================================================
-# 🎨 字体配置
-# ==============================================================
-sub_font = "'Comic Sans MS', 'Chalkboard SE', 'NoteWorthy', sans-serif"
-quote_font = "'Songti SC', 'SimSun', 'Times New Roman', serif"
-# ==============================================================
+st.markdown(
+    """
+    <section class="admin-hero">
+      <div class="hero-kicker">YAOYAO'S ADMIN SPACE</div>
+      <div class="hero-title">行政 AI 工作台</div>
+      <div class="hero-copy">
+        面向学院日常事务的轻量工具箱：材料处理、数据核对、课表查询、预算台账和微信归档集中在一个稳定入口。
+      </div>
+      <div class="hero-side">
+        <div class="hero-side-title">今日原则</div>
+        <div class="hero-side-line">深思熟虑想不通，三思而后全不行。</div>
+      </div>
+    </section>
+    """,
+    unsafe_allow_html=True,
+)
 
-# 3. 核心内容区 (标题)
-# 保持顶格写 HTML
-# margin-top: 0 保证标题自己不往下掉
-st.markdown(f"""
-<h1 style="text-align: center; font-size: 5rem; margin-top: 0; margin-bottom: 0; letter-spacing: 5px; font-weight: 900;">
-🐾 行政狗
-</h1>
-<p style="text-align: center; font-size: 1.5rem; color: #b2b2b2; margin-top: 10px; font-family: {sub_font};">
-~ Don't worry. Be happy. ~
-</p>
-""", unsafe_allow_html=True) 
+st.markdown('<div class="section-label">CORE TOOLS</div>', unsafe_allow_html=True)
 
-st.divider()
+tools = [
+    {
+        "title": "报告评分",
+        "desc": "辅助检查材料结构、表达和完成度，适合初稿打磨与批量评阅前的预处理。",
+        "tag": "材料质量",
+        "created": "2025_12_12",
+        "page": "pages/1_1、📝_报告评分.py",
+    },
+    {
+        "title": "文件比对",
+        "desc": "快速发现两个文件之间的差异，减少人工逐行核对的时间。",
+        "tag": "核对校验",
+        "created": "2025_12_12",
+        "page": "pages/2_2、🔍_文件比对.py",
+    },
+    {
+        "title": "名单核对",
+        "desc": "处理名单、报名表、汇总表之间的匹配与遗漏问题。",
+        "tag": "名单治理",
+        "created": "2025_12_12",
+        "page": "pages/3_3、✅_名单核对.py",
+    },
+    {
+        "title": "Word 收割机",
+        "desc": "从 Word 材料中提取、整理和汇总内容，适合行政材料批处理。",
+        "tag": "文档处理",
+        "created": "2025_12_17",
+        "page": "pages/4_4、🌾_word收割机.py",
+    },
+    {
+        "title": "万能合并机",
+        "desc": "把分散文件合成更便于归档、转交和复核的结果。",
+        "tag": "文件整理",
+        "created": "2025_12_18",
+        "page": "pages/5_5、🧰_万能合并机.py",
+    },
+    {
+        "title": "课表查询",
+        "desc": "查询课表缓存数据，支持日常协调、教室和教学安排确认。",
+        "tag": "教学协调",
+        "created": "2026_04_30",
+        "page": "pages/6_6、📚_课表查询.py",
+    },
+    {
+        "title": "微信归档",
+        "desc": "把微信文章和网页内容沉淀为可复用资料，减少信息流失。",
+        "tag": "知识归档",
+        "created": "2026_05_04",
+        "page": "pages/7_7、📥_wechat归档.py",
+    },
+    {
+        "title": "预算速记台账",
+        "desc": "记录支出、查看分类预算和导出流水，服务学院预算过程管理。",
+        "tag": "预算管理",
+        "created": "2026_05_16",
+        "page": "pages/8_8、💰_预算速记台账.py",
+    },
+    {
+        "title": "配色方案预览",
+        "desc": "查看沉淀的配色组合，为 PPT、通知和页面视觉提供参考。",
+        "tag": "视觉资产",
+        "created": "2026_05_17",
+        "page": "pages/9_9、🎨_配色方案预览.py",
+    },
+]
 
-# 4. 底部文案 (右下角悬浮，已避让 Manage app 按钮)
-# 保持之前的完美位置
-st.markdown(f"""
-<div style="position: fixed; bottom: 100px; right: 30px; z-index: 999; text-align: right;">
-<span style="font-size: 1.2rem; color: #333; font-weight: 600; letter-spacing: 1px; font-family: {quote_font};">
-“ 前方没有胜利，挺住意味一切。”
-</span>
-</div>
-""", unsafe_allow_html=True)
+for row_start in range(0, len(tools), 3):
+    cols = st.columns(3)
+    for col, tool in zip(cols, tools[row_start:row_start + 3]):
+        with col:
+            st.markdown(
+                f"""
+                <div class="tool-card">
+                  <div class="tool-head">
+                    <div class="tool-title">{tool["title"]}</div>
+                    <div class="tool-date">{tool["created"]}</div>
+                  </div>
+                  <div class="tool-meta">{tool["desc"]}</div>
+                  <div class="tool-tag">{tool["tag"]}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+            st.page_link(tool["page"], label=f"进入 {tool['title']}")
+
+st.markdown(
+    '<div class="quote-strip">“前方没有胜利，挺住意味一切。”</div>',
+    unsafe_allow_html=True,
+)
